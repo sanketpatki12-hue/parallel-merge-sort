@@ -1,0 +1,320 @@
+== node: cn8  cpus: 64  gcc: g++ (GCC) 14.3.1 20251022 (Red Hat 14.3.1-4)
+wrote /home/jtw423/psort/data/uniform_100000000_s42.bin  (checksum 0xac1f2aacc0f84b20 0xffc70af0adaa5a60)
+wrote /home/jtw423/psort/data/sorted_100000000_s42.bin  (checksum 0x4a8899f6f21d0f34 0x59f2da2430cbd410)
+wrote /home/jtw423/psort/data/reverse_100000000_s42.bin  (checksum 0x4a8899f6f21d0f34 0x59f2da2430cbd410)
+wrote /home/jtw423/psort/data/almost_100000000_s42.bin  (checksum 0x44e8a61aa1b8de89 0x49c80f6bed247e35)
+wrote /home/jtw423/psort/data/dups_100000000_s42.bin  (checksum 0xd66d012f3abf48b9 0xd0d02eb487a2687f)
+wrote /home/jtw423/psort/data/uniform_10000000_s42.bin  (checksum 0xcaade15f0bc0120c 0xa54c9a5d4ddbe97c)
+wrote /home/jtw423/psort/data/sorted_10000000_s42.bin  (checksum 0xa936aa36acc373d2 0xe40b5ba193ceed84)
+wrote /home/jtw423/psort/data/reverse_10000000_s42.bin  (checksum 0xa936aa36acc373d2 0xe40b5ba193ceed84)
+wrote /home/jtw423/psort/data/almost_10000000_s42.bin  (checksum 0x664c136112ee2a1a 0xf7d9b5bffadef742)
+wrote /home/jtw423/psort/data/dups_10000000_s42.bin  (checksum 0x8deb73241f9e12b5 0xfcbd8563b0840feb)
+== STAGE 1: ablation V1/V2/V3/V4 + GNU, uniform 1e8 (V2 = psort with merge cutoff above n)
+plan: 1 types x 1 sizes x 13 configs (incl. std_sort baseline) x 6 runs (1 warm-up + 5 timed) = 78 sort executions
+
+=== uniform  n=100000000  (/home/jtw423/psort/data/uniform_100000000_s42.bin) ===
+  std_sort      p=1   median     9.2585 s   (min 9.2500 max 9.2669)  ok
+  psort         p=1   tc=32768 mc=131072 median    10.8885 s   (min 10.8825 max 10.9062)  ok
+  psort         p=8   tc=32768 mc=131072 median     1.7928 s   (min 1.5663 max 1.8961)  ok
+  psort         p=64  tc=32768 mc=131072 median     0.3476 s   (min 0.3296 max 0.3767)  ok
+  psort_v1      p=1   tc=32768 mc=131072 median    10.9183 s   (min 10.9061 max 10.9193)  ok
+  psort_v1      p=8   tc=32768 mc=131072 median     3.1523 s   (min 2.8468 max 3.3279)  ok
+  psort_v1      p=64  tc=32768 mc=131072 median     2.0451 s   (min 2.0009 max 2.0633)  ok
+  psort_v4      p=1   tc=32768 mc=131072 median    10.9260 s   (min 10.9162 max 10.9304)  ok
+  psort_v4      p=8   tc=32768 mc=131072 median     1.6437 s   (min 1.6066 max 1.9337)  ok
+  psort_v4      p=64  tc=32768 mc=131072 median     0.3434 s   (min 0.3256 max 0.3465)  ok
+  gnu_parallel  p=1   median     9.3294 s   (min 9.3151 max 9.3306)  ok
+  gnu_parallel  p=8   median     1.3085 s   (min 1.3015 max 1.3090)  ok
+  gnu_parallel  p=64  median     0.1769 s   (min 0.1763 max 0.1807)  ok
+  -- summary (n=100000000, uniform): speedup = own 1-thread / p-thread; vs_std = std::sort / this --
+  algo             p        tc        mc   median_s  speedup      eff  vs_std
+  std_sort         1         -         -     9.2585     1.00     1.00    1.00
+  psort            1     32768    131072    10.8885     1.00     1.00    0.85
+  psort            8     32768    131072     1.7928     6.07     0.76    5.16
+  psort           64     32768    131072     0.3476    31.32     0.49   26.63
+  psort_v1         1     32768    131072    10.9183     1.00     1.00    0.85
+  psort_v1         8     32768    131072     3.1523     3.46     0.43    2.94
+  psort_v1        64     32768    131072     2.0451     5.34     0.08    4.53
+  psort_v4         1     32768    131072    10.9260     1.00     1.00    0.85
+  psort_v4         8     32768    131072     1.6437     6.65     0.83    5.63
+  psort_v4        64     32768    131072     0.3434    31.81     0.50   26.96
+  gnu_parallel     1         -         -     9.3294     1.00     1.00    0.99
+  gnu_parallel     8         -         -     1.3085     7.13     0.89    7.08
+  gnu_parallel    64         -         -     0.1769    52.72     0.82   52.32
+
+done. results appended to ablation.csv (run_id 20261210T045700Z_1573543)
+plan: 1 types x 1 sizes x 4 configs (incl. std_sort baseline) x 6 runs (1 warm-up + 5 timed) = 24 sort executions
+
+=== uniform  n=100000000  (/home/jtw423/psort/data/uniform_100000000_s42.bin) ===
+  std_sort      p=1   median     9.2447 s   (min 9.2292 max 9.2503)  ok
+  psort         p=1   tc=32768 mc=134217728 median    10.5443 s   (min 10.5254 max 10.5549)  ok
+  psort         p=8   tc=32768 mc=134217728 median     2.6769 s   (min 2.6735 max 2.9870)  ok
+  psort         p=64  tc=32768 mc=134217728 median     1.9059 s   (min 1.8712 max 1.9283)  ok
+  -- summary (n=100000000, uniform): speedup = own 1-thread / p-thread; vs_std = std::sort / this --
+  algo             p        tc        mc   median_s  speedup      eff  vs_std
+  std_sort         1         -         -     9.2447     1.00     1.00    1.00
+  psort            1     32768 134217728    10.5443     1.00     1.00    0.88
+  psort            8     32768 134217728     2.6769     3.94     0.49    3.45
+  psort           64     32768 134217728     1.9059     5.53     0.09    4.85
+
+done. results appended to ablation_v2.csv (run_id 20261210T050317Z_1574027)
+== STAGE 2: three independent repeats of the thread sweep (fresh process = fresh allocations)
+plan: 1 types x 1 sizes x 15 configs (incl. std_sort baseline) x 6 runs (1 warm-up + 5 timed) = 90 sort executions
+
+=== uniform  n=100000000  (/home/jtw423/psort/data/uniform_100000000_s42.bin) ===
+  std_sort      p=1   median     9.2511 s   (min 9.2460 max 9.2685)  ok
+  psort         p=1   tc=32768 mc=131072 median    10.8987 s   (min 10.8742 max 10.9112)  ok
+  psort         p=2   tc=32768 mc=131072 median     5.6578 s   (min 5.6492 max 5.6645)  ok
+  psort         p=4   tc=32768 mc=131072 median     2.8906 s   (min 2.8833 max 3.6156)  ok
+  psort         p=8   tc=32768 mc=131072 median     1.6307 s   (min 1.4719 max 1.9102)  ok
+  psort         p=16  tc=32768 mc=131072 median     0.9349 s   (min 0.8812 max 0.9995)  ok
+  psort         p=32  tc=32768 mc=131072 median     0.5036 s   (min 0.4794 max 0.5380)  ok
+  psort         p=64  tc=32768 mc=131072 median     0.3586 s   (min 0.3374 max 0.3642)  ok
+  gnu_parallel  p=1   median     9.3190 s   (min 9.2977 max 9.3375)  ok
+  gnu_parallel  p=2   median     4.7264 s   (min 4.7255 max 4.7359)  ok
+  gnu_parallel  p=4   median     2.3497 s   (min 2.3496 max 2.3507)  ok
+  gnu_parallel  p=8   median     1.3081 s   (min 1.3049 max 1.3188)  ok
+  gnu_parallel  p=16  median     0.6554 s   (min 0.6514 max 0.6621)  ok
+  gnu_parallel  p=32  median     0.3355 s   (min 0.3352 max 0.3366)  ok
+  gnu_parallel  p=64  median     0.1762 s   (min 0.1757 max 0.1767)  ok
+  -- summary (n=100000000, uniform): speedup = own 1-thread / p-thread; vs_std = std::sort / this --
+  algo             p        tc        mc   median_s  speedup      eff  vs_std
+  std_sort         1         -         -     9.2511     1.00     1.00    1.00
+  psort            1     32768    131072    10.8987     1.00     1.00    0.85
+  psort            2     32768    131072     5.6578     1.93     0.96    1.64
+  psort            4     32768    131072     2.8906     3.77     0.94    3.20
+  psort            8     32768    131072     1.6307     6.68     0.84    5.67
+  psort           16     32768    131072     0.9349    11.66     0.73    9.90
+  psort           32     32768    131072     0.5036    21.64     0.68   18.37
+  psort           64     32768    131072     0.3586    30.40     0.47   25.80
+  gnu_parallel     1         -         -     9.3190     1.00     1.00    0.99
+  gnu_parallel     2         -         -     4.7264     1.97     0.99    1.96
+  gnu_parallel     4         -         -     2.3497     3.97     0.99    3.94
+  gnu_parallel     8         -         -     1.3081     7.12     0.89    7.07
+  gnu_parallel    16         -         -     0.6554    14.22     0.89   14.11
+  gnu_parallel    32         -         -     0.3355    27.77     0.87   27.57
+  gnu_parallel    64         -         -     0.1762    52.90     0.83   52.51
+
+done. results appended to repeat_1.csv (run_id 20261210T050546Z_1574297)
+plan: 1 types x 1 sizes x 15 configs (incl. std_sort baseline) x 6 runs (1 warm-up + 5 timed) = 90 sort executions
+
+=== uniform  n=100000000  (/home/jtw423/psort/data/uniform_100000000_s42.bin) ===
+  std_sort      p=1   median     9.2317 s   (min 9.2206 max 9.2549)  ok
+  psort         p=1   tc=32768 mc=131072 median    10.9118 s   (min 10.9098 max 10.9170)  ok
+  psort         p=2   tc=32768 mc=131072 median     5.6751 s   (min 5.6724 max 5.6841)  ok
+  psort         p=4   tc=32768 mc=131072 median     2.9108 s   (min 2.9061 max 3.4118)  ok
+  psort         p=8   tc=32768 mc=131072 median     1.7509 s   (min 1.5919 max 1.9893)  ok
+  psort         p=16  tc=32768 mc=131072 median     0.9040 s   (min 0.8770 max 0.9142)  ok
+  psort         p=32  tc=32768 mc=131072 median     0.4986 s   (min 0.4788 max 0.5204)  ok
+  psort         p=64  tc=32768 mc=131072 median     0.3387 s   (min 0.3341 max 0.3524)  ok
+  gnu_parallel  p=1   median     9.3244 s   (min 9.3068 max 9.3297)  ok
+  gnu_parallel  p=2   median     4.7109 s   (min 4.6805 max 4.7154)  ok
+  gnu_parallel  p=4   median     2.3350 s   (min 2.3272 max 2.3438)  ok
+  gnu_parallel  p=8   median     1.3063 s   (min 1.3035 max 1.3089)  ok
+  gnu_parallel  p=16  median     0.6527 s   (min 0.6517 max 0.6606)  ok
+  gnu_parallel  p=32  median     0.3351 s   (min 0.3349 max 0.3355)  ok
+  gnu_parallel  p=64  median     0.1756 s   (min 0.1753 max 0.1759)  ok
+  -- summary (n=100000000, uniform): speedup = own 1-thread / p-thread; vs_std = std::sort / this --
+  algo             p        tc        mc   median_s  speedup      eff  vs_std
+  std_sort         1         -         -     9.2317     1.00     1.00    1.00
+  psort            1     32768    131072    10.9118     1.00     1.00    0.85
+  psort            2     32768    131072     5.6751     1.92     0.96    1.63
+  psort            4     32768    131072     2.9108     3.75     0.94    3.17
+  psort            8     32768    131072     1.7509     6.23     0.78    5.27
+  psort           16     32768    131072     0.9040    12.07     0.75   10.21
+  psort           32     32768    131072     0.4986    21.89     0.68   18.52
+  psort           64     32768    131072     0.3387    32.22     0.50   27.26
+  gnu_parallel     1         -         -     9.3244     1.00     1.00    0.99
+  gnu_parallel     2         -         -     4.7109     1.98     0.99    1.96
+  gnu_parallel     4         -         -     2.3350     3.99     1.00    3.95
+  gnu_parallel     8         -         -     1.3063     7.14     0.89    7.07
+  gnu_parallel    16         -         -     0.6527    14.29     0.89   14.14
+  gnu_parallel    32         -         -     0.3351    27.83     0.87   27.55
+  gnu_parallel    64         -         -     0.1756    53.10     0.83   52.57
+
+done. results appended to repeat_2.csv (run_id 20261210T051059Z_1574641)
+plan: 1 types x 1 sizes x 15 configs (incl. std_sort baseline) x 6 runs (1 warm-up + 5 timed) = 90 sort executions
+
+=== uniform  n=100000000  (/home/jtw423/psort/data/uniform_100000000_s42.bin) ===
+  std_sort      p=1   median     9.2321 s   (min 9.2190 max 9.2574)  ok
+  psort         p=1   tc=32768 mc=131072 median    10.9010 s   (min 10.8906 max 10.9115)  ok
+  psort         p=2   tc=32768 mc=131072 median     5.6713 s   (min 5.6443 max 5.6741)  ok
+  psort         p=4   tc=32768 mc=131072 median     2.8934 s   (min 2.8897 max 3.6268)  ok
+  psort         p=8   tc=32768 mc=131072 median     1.8907 s   (min 1.7371 max 1.9633)  ok
+  psort         p=16  tc=32768 mc=131072 median     0.9040 s   (min 0.8842 max 1.0089)  ok
+  psort         p=32  tc=32768 mc=131072 median     0.5180 s   (min 0.4830 max 0.5360)  ok
+  psort         p=64  tc=32768 mc=131072 median     0.3443 s   (min 0.3406 max 0.3665)  ok
+  gnu_parallel  p=1   median     9.3321 s   (min 9.3069 max 9.3367)  ok
+  gnu_parallel  p=2   median     4.7366 s   (min 4.7329 max 4.7392)  ok
+  gnu_parallel  p=4   median     2.3464 s   (min 2.3425 max 2.3492)  ok
+  gnu_parallel  p=8   median     1.3098 s   (min 1.2973 max 1.3253)  ok
+  gnu_parallel  p=16  median     0.6537 s   (min 0.6523 max 0.6617)  ok
+  gnu_parallel  p=32  median     0.3356 s   (min 0.3353 max 0.3373)  ok
+  gnu_parallel  p=64  median     0.1765 s   (min 0.1756 max 0.1768)  ok
+  -- summary (n=100000000, uniform): speedup = own 1-thread / p-thread; vs_std = std::sort / this --
+  algo             p        tc        mc   median_s  speedup      eff  vs_std
+  std_sort         1         -         -     9.2321     1.00     1.00    1.00
+  psort            1     32768    131072    10.9010     1.00     1.00    0.85
+  psort            2     32768    131072     5.6713     1.92     0.96    1.63
+  psort            4     32768    131072     2.8934     3.77     0.94    3.19
+  psort            8     32768    131072     1.8907     5.77     0.72    4.88
+  psort           16     32768    131072     0.9040    12.06     0.75   10.21
+  psort           32     32768    131072     0.5180    21.04     0.66   17.82
+  psort           64     32768    131072     0.3443    31.66     0.49   26.82
+  gnu_parallel     1         -         -     9.3321     1.00     1.00    0.99
+  gnu_parallel     2         -         -     4.7366     1.97     0.99    1.95
+  gnu_parallel     4         -         -     2.3464     3.98     0.99    3.93
+  gnu_parallel     8         -         -     1.3098     7.13     0.89    7.05
+  gnu_parallel    16         -         -     0.6537    14.28     0.89   14.12
+  gnu_parallel    32         -         -     0.3356    27.81     0.87   27.51
+  gnu_parallel    64         -         -     0.1765    52.87     0.83   52.31
+
+done. results appended to repeat_3.csv (run_id 20261210T051611Z_1574987)
+== STAGE 3: all input types, 1e7, psort + V4 + GNU
+plan: 5 types x 1 sizes x 10 configs (incl. std_sort baseline) x 6 runs (1 warm-up + 5 timed) = 300 sort executions
+
+=== uniform  n=10000000  (/home/jtw423/psort/data/uniform_10000000_s42.bin) ===
+  std_sort      p=1   median     0.8201 s   (min 0.8183 max 0.8204)  ok
+  psort         p=1   tc=32768 mc=131072 median     0.9463 s   (min 0.9448 max 0.9490)  ok
+  psort         p=8   tc=32768 mc=131072 median     0.1478 s   (min 0.1319 max 0.1699)  ok
+  psort         p=64  tc=32768 mc=131072 median     0.0373 s   (min 0.0355 max 0.0391)  ok
+  psort_v4      p=1   tc=32768 mc=131072 median     0.9443 s   (min 0.9425 max 0.9454)  ok
+  psort_v4      p=8   tc=32768 mc=131072 median     0.1506 s   (min 0.1436 max 0.1650)  ok
+  psort_v4      p=64  tc=32768 mc=131072 median     0.0355 s   (min 0.0343 max 0.0370)  ok
+  gnu_parallel  p=1   median     0.8274 s   (min 0.8272 max 0.8285)  ok
+  gnu_parallel  p=8   median     0.1150 s   (min 0.1144 max 0.1152)  ok
+  gnu_parallel  p=64  median     0.0170 s   (min 0.0169 max 0.0171)  ok
+  -- summary (n=10000000, uniform): speedup = own 1-thread / p-thread; vs_std = std::sort / this --
+  algo             p        tc        mc   median_s  speedup      eff  vs_std
+  std_sort         1         -         -     0.8201     1.00     1.00    1.00
+  psort            1     32768    131072     0.9463     1.00     1.00    0.87
+  psort            8     32768    131072     0.1478     6.40     0.80    5.55
+  psort           64     32768    131072     0.0373    25.36     0.40   21.98
+  psort_v4         1     32768    131072     0.9443     1.00     1.00    0.87
+  psort_v4         8     32768    131072     0.1506     6.27     0.78    5.45
+  psort_v4        64     32768    131072     0.0355    26.57     0.42   23.07
+  gnu_parallel     1         -         -     0.8274     1.00     1.00    0.99
+  gnu_parallel     8         -         -     0.1150     7.20     0.90    7.13
+  gnu_parallel    64         -         -     0.0170    48.77     0.76   48.34
+
+=== sorted  n=10000000  (/home/jtw423/psort/data/sorted_10000000_s42.bin) ===
+  std_sort      p=1   median     0.1227 s   (min 0.1223 max 0.1229)  ok
+  psort         p=1   tc=32768 mc=131072 median     0.0899 s   (min 0.0871 max 0.0914)  ok
+  psort         p=8   tc=32768 mc=131072 median     0.0282 s   (min 0.0275 max 0.0296)  ok
+  psort         p=64  tc=32768 mc=131072 median     0.0203 s   (min 0.0174 max 0.0206)  ok
+  psort_v4      p=1   tc=32768 mc=131072 median     0.1245 s   (min 0.1237 max 0.1254)  ok
+  psort_v4      p=8   tc=32768 mc=131072 median     0.0343 s   (min 0.0328 max 0.0349)  ok
+  psort_v4      p=64  tc=32768 mc=131072 median     0.0211 s   (min 0.0205 max 0.0213)  ok
+  gnu_parallel  p=1   median     0.1372 s   (min 0.1366 max 0.1381)  ok
+  gnu_parallel  p=8   median     0.0226 s   (min 0.0223 max 0.0229)  ok
+  gnu_parallel  p=64  median     0.0027 s   (min 0.0027 max 0.0028)  ok
+  -- summary (n=10000000, sorted): speedup = own 1-thread / p-thread; vs_std = std::sort / this --
+  algo             p        tc        mc   median_s  speedup      eff  vs_std
+  std_sort         1         -         -     0.1227     1.00     1.00    1.00
+  psort            1     32768    131072     0.0899     1.00     1.00    1.37
+  psort            8     32768    131072     0.0282     3.19     0.40    4.36
+  psort           64     32768    131072     0.0203     4.44     0.07    6.06
+  psort_v4         1     32768    131072     0.1245     1.00     1.00    0.99
+  psort_v4         8     32768    131072     0.0343     3.63     0.45    3.58
+  psort_v4        64     32768    131072     0.0211     5.89     0.09    5.81
+  gnu_parallel     1         -         -     0.1372     1.00     1.00    0.89
+  gnu_parallel     8         -         -     0.0226     6.06     0.76    5.42
+  gnu_parallel    64         -         -     0.0027    50.04     0.78   44.77
+
+=== reverse  n=10000000  (/home/jtw423/psort/data/reverse_10000000_s42.bin) ===
+  std_sort      p=1   median     0.1442 s   (min 0.0900 max 0.1527)  ok
+  psort         p=1   tc=32768 mc=131072 median     0.1201 s   (min 0.1201 max 0.1207)  ok
+  psort         p=8   tc=32768 mc=131072 median     0.0334 s   (min 0.0319 max 0.0369)  ok
+  psort         p=64  tc=32768 mc=131072 median     0.0212 s   (min 0.0209 max 0.0226)  ok
+  psort_v4      p=1   tc=32768 mc=131072 median     0.1029 s   (min 0.1009 max 0.1037)  ok
+  psort_v4      p=8   tc=32768 mc=131072 median     0.0309 s   (min 0.0298 max 0.0329)  ok
+  psort_v4      p=64  tc=32768 mc=131072 median     0.0230 s   (min 0.0222 max 0.0451)  ok
+  gnu_parallel  p=1   median     0.0999 s   (min 0.0996 max 0.1005)  ok
+  gnu_parallel  p=8   median     0.0215 s   (min 0.0199 max 0.0250)  ok
+  gnu_parallel  p=64  median     0.0037 s   (min 0.0036 max 0.0038)  ok
+  -- summary (n=10000000, reverse): speedup = own 1-thread / p-thread; vs_std = std::sort / this --
+  algo             p        tc        mc   median_s  speedup      eff  vs_std
+  std_sort         1         -         -     0.1442     1.00     1.00    1.00
+  psort            1     32768    131072     0.1201     1.00     1.00    1.20
+  psort            8     32768    131072     0.0334     3.60     0.45    4.32
+  psort           64     32768    131072     0.0212     5.68     0.09    6.81
+  psort_v4         1     32768    131072     0.1029     1.00     1.00    1.40
+  psort_v4         8     32768    131072     0.0309     3.33     0.42    4.67
+  psort_v4        64     32768    131072     0.0230     4.48     0.07    6.27
+  gnu_parallel     1         -         -     0.0999     1.00     1.00    1.44
+  gnu_parallel     8         -         -     0.0215     4.65     0.58    6.71
+  gnu_parallel    64         -         -     0.0037    27.02     0.42   38.99
+
+=== almost  n=10000000  (/home/jtw423/psort/data/almost_10000000_s42.bin) ===
+  std_sort      p=1   median     0.4917 s   (min 0.4911 max 0.4951)  ok
+  psort         p=1   tc=32768 mc=131072 median     0.1536 s   (min 0.1535 max 0.1543)  ok
+  psort         p=8   tc=32768 mc=131072 median     0.0379 s   (min 0.0368 max 0.0410)  ok
+  psort         p=64  tc=32768 mc=131072 median     0.0222 s   (min 0.0200 max 0.0224)  ok
+  psort_v4      p=1   tc=32768 mc=131072 median     0.3276 s   (min 0.3248 max 0.3278)  ok
+  psort_v4      p=8   tc=32768 mc=131072 median     0.0637 s   (min 0.0566 max 0.0713)  ok
+  psort_v4      p=64  tc=32768 mc=131072 median     0.0253 s   (min 0.0245 max 0.0276)  ok
+  gnu_parallel  p=1   median     0.5028 s   (min 0.5026 max 0.5035)  ok
+  gnu_parallel  p=8   median     0.0735 s   (min 0.0732 max 0.0737)  ok
+  gnu_parallel  p=64  median     0.0099 s   (min 0.0098 max 0.0099)  ok
+  -- summary (n=10000000, almost): speedup = own 1-thread / p-thread; vs_std = std::sort / this --
+  algo             p        tc        mc   median_s  speedup      eff  vs_std
+  std_sort         1         -         -     0.4917     1.00     1.00    1.00
+  psort            1     32768    131072     0.1536     1.00     1.00    3.20
+  psort            8     32768    131072     0.0379     4.05     0.51   12.96
+  psort           64     32768    131072     0.0222     6.93     0.11   22.20
+  psort_v4         1     32768    131072     0.3276     1.00     1.00    1.50
+  psort_v4         8     32768    131072     0.0637     5.14     0.64    7.72
+  psort_v4        64     32768    131072     0.0253    12.95     0.20   19.44
+  gnu_parallel     1         -         -     0.5028     1.00     1.00    0.98
+  gnu_parallel     8         -         -     0.0735     6.84     0.86    6.69
+  gnu_parallel    64         -         -     0.0099    50.98     0.80   49.86
+
+=== dups  n=10000000  (/home/jtw423/psort/data/dups_10000000_s42.bin) ===
+  std_sort      p=1   median     0.4413 s   (min 0.4411 max 0.4417)  ok
+  psort         p=1   tc=32768 mc=131072 median     0.5774 s   (min 0.5764 max 0.5780)  ok
+  psort         p=8   tc=32768 mc=131072 median     0.0935 s   (min 0.0841 max 0.1067)  ok
+  psort         p=64  tc=32768 mc=131072 median     0.0306 s   (min 0.0273 max 0.0313)  ok
+  psort_v4      p=1   tc=32768 mc=131072 median     0.5777 s   (min 0.5771 max 0.5800)  ok
+  psort_v4      p=8   tc=32768 mc=131072 median     0.1020 s   (min 0.0926 max 0.1109)  ok
+  psort_v4      p=64  tc=32768 mc=131072 median     0.0300 s   (min 0.0288 max 0.0321)  ok
+  gnu_parallel  p=1   median     0.4692 s   (min 0.4689 max 0.4701)  ok
+  gnu_parallel  p=8   median     0.0637 s   (min 0.0634 max 0.0640)  ok
+  gnu_parallel  p=64  median     0.0093 s   (min 0.0092 max 0.0094)  ok
+  -- summary (n=10000000, dups): speedup = own 1-thread / p-thread; vs_std = std::sort / this --
+  algo             p        tc        mc   median_s  speedup      eff  vs_std
+  std_sort         1         -         -     0.4413     1.00     1.00    1.00
+  psort            1     32768    131072     0.5774     1.00     1.00    0.76
+  psort            8     32768    131072     0.0935     6.18     0.77    4.72
+  psort           64     32768    131072     0.0306    18.89     0.30   14.44
+  psort_v4         1     32768    131072     0.5777     1.00     1.00    0.76
+  psort_v4         8     32768    131072     0.1020     5.67     0.71    4.33
+  psort_v4        64     32768    131072     0.0300    19.27     0.30   14.72
+  gnu_parallel     1         -         -     0.4692     1.00     1.00    0.94
+  gnu_parallel     8         -         -     0.0637     7.36     0.92    6.92
+  gnu_parallel    64         -         -     0.0093    50.52     0.79   47.52
+
+done. results appended to types_final.csv (run_id 20261210T052124Z_1575331)
+== STAGE 4 (optional, long): n=5e8 uniform
+wrote /home/jtw423/psort/data/uniform_500000000_s42.bin  (checksum 0xa068e37c24f6f3ac 0x02e8c4f48812e406)
+plan: 1 types x 1 sizes x 7 configs (incl. std_sort baseline) x 6 runs (1 warm-up + 5 timed) = 42 sort executions
+
+=== uniform  n=500000000  (/home/jtw423/psort/data/uniform_500000000_s42.bin) ===
+  std_sort      p=1   median    50.2631 s   (min 50.1315 max 50.3213)  ok
+  psort         p=1   tc=32768 mc=131072 median    59.5251 s   (min 59.5179 max 59.5752)  ok
+  psort         p=8   tc=32768 mc=131072 median     8.5978 s   (min 7.9106 max 8.7125)  ok
+  psort         p=64  tc=32768 mc=131072 median     1.7172 s   (min 1.6506 max 1.7469)  ok
+  gnu_parallel  p=1   median    50.5724 s   (min 50.5219 max 50.6364)  ok
+  gnu_parallel  p=8   median     6.9068 s   (min 6.8726 max 6.9375)  ok
+  gnu_parallel  p=64  median     0.9369 s   (min 0.9336 max 0.9518)  ok
+  -- summary (n=500000000, uniform): speedup = own 1-thread / p-thread; vs_std = std::sort / this --
+  algo             p        tc        mc   median_s  speedup      eff  vs_std
+  std_sort         1         -         -    50.2631     1.00     1.00    1.00
+  psort            1     32768    131072    59.5251     1.00     1.00    0.84
+  psort            8     32768    131072     8.5978     6.92     0.87    5.85
+  psort           64     32768    131072     1.7172    34.66     0.54   29.27
+  gnu_parallel     1         -         -    50.5724     1.00     1.00    0.99
+  gnu_parallel     8         -         -     6.9068     7.32     0.92    7.28
+  gnu_parallel    64         -         -     0.9369    53.98     0.84   53.65
+
+done. results appended to big_5e8.csv (run_id 20261210T052224Z_1576336)
+== DONE

@@ -1,0 +1,18 @@
+run_id=20261210T050546Z_1574297
+host=cn8
+cpu=AMD EPYC 7542 32-Core Processor
+cores_visible=64
+omp_max_threads=64
+compiler=14.3.1 20251022 (Red Hat 14.3.1-4)
+openmp_macro=201511
+note=final runs, g++ -O3 -fopenmp, cn8
+cmdline=./bench --data /home/jtw423/psort/data --runs 5 --warmup 1 --note final runs, g++ -O3 -fopenmp, cn8 --types uniform --sizes 1e8 --threads 1,2,4,8,16,32,64 --algos psort,gnu_parallel --out repeat_1.csv
+OMP_PLACES=cores
+OMP_PROC_BIND=close
+OMP_NUM_THREADS=64
+GOMP_CPU_AFFINITY=
+SLURM_JOB_ID=34657196
+SLURM_JOB_NODELIST=cn8
+SLURM_CPUS_ON_NODE=64
+SLURM_JOB_PARTITION=core
+---
